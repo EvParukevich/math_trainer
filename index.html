@@ -1,244 +1,385 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Тренажёр по математике — карточки и формулы ЦЭ/ЦТ</title>
-  <meta name="description" content="Тренажёр по математике для подготовки к ЦЭ/ЦТ: карточки формул, соответствие «название ↔ формула», выбор формулы и названия, интервальное повторение и графики функций.">
-  <link rel="icon" href="data:,">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Тренажёр карточек и формул ЦЭ/ЦТ</title>
+    <meta
+      name="description"
+      content="Тренажёр по математике: карточки формул, соответствие «название ↔ формула», выбор формулы и названия, интервальное повторение и графики функций."
+    />
+    <link rel="icon" href="data:," />
 
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
-        integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
-        crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <div class="header__top">
-        <div class="header__head">
-          <h1>Тренажёр по математике</h1>
-          <p class="subtitle">Карточки формул, соответствие и повторение по математике — подготовка к ЦЭ/ЦТ</p>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <div class="header__top">
+          <div class="header__head">
+            <h1>Тренажёр по математике</h1>
+            <p class="subtitle">
+              Карточки формул, соответствие и повторение по математике —
+              подготовка к ЦЭ/ЦТ
+            </p>
+          </div>
+          <div class="socials">
+            <a
+              class="social-icon"
+              href="https://www.instagram.com/ev_geniuzz?bqrl=ZHJzaDBjb2tkcTBl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Инстаграм"
+              title="Инстаграм"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect
+                  x="2.5"
+                  y="2.5"
+                  width="19"
+                  height="19"
+                  rx="5.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" />
+              </svg>
+            </a>
+            <a
+              class="social-icon"
+              href="https://t.me/eV_mathblog"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Телеграм"
+              title="Телеграм"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.323 4.693c.472 0 .68-.217.945-.477l2.266-2.205 4.716 3.483c.868.479 1.49.232 1.707-.808l3.086-14.54c.315-1.273-.487-1.85-1.323-1.512z"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="socials">
-          <a class="social-icon" href="https://www.instagram.com/fizmathimbio/" target="_blank"
-             rel="noopener noreferrer" aria-label="Инстаграм" title="Инстаграм">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>
-            </svg>
-          </a>
-          <a class="social-icon" href="https://t.me/fizmathimbio" target="_blank"
-             rel="noopener noreferrer" aria-label="Телеграм" title="Телеграм">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.323 4.693c.472 0 .68-.217.945-.477l2.266-2.205 4.716 3.483c.868.479 1.49.232 1.707-.808l3.086-14.54c.315-1.273-.487-1.85-1.323-1.512z"/>
-            </svg>
-          </a>
+
+        <nav class="tabs" id="tabs" aria-label="Режимы">
+          <button type="button" class="tab is-active" data-mode="cards">
+            Карточки
+          </button>
+          <button type="button" class="tab" data-mode="match">
+            Соответствие
+          </button>
+          <button type="button" class="tab" data-mode="formulas">
+            Формулы
+          </button>
+          <button type="button" class="tab" data-mode="names">Названия</button>
+          <button type="button" class="tab" data-mode="calc">Счёт</button>
+          <button type="button" class="tab" data-mode="read">
+            Чтение графиков
+          </button>
+          <button type="button" class="tab" data-mode="review">
+            Повторение <span class="tab__count" id="dueCount">0</span>
+          </button>
+          <button type="button" class="tab" data-mode="graph">Графики</button>
+        </nav>
+
+        <div class="progress" id="progress" aria-label="Прогресс изучения">
+          <div class="progress__bar"><span id="progressFill"></span></div>
+          <span class="progress__label" id="progressLabel">0 / 0</span>
         </div>
       </div>
+    </header>
 
-      <nav class="tabs" id="tabs" aria-label="Режимы">
-        <button type="button" class="tab is-active" data-mode="cards">Карточки</button>
-        <button type="button" class="tab" data-mode="match">Соответствие</button>
-        <button type="button" class="tab" data-mode="formulas">Формулы</button>
-        <button type="button" class="tab" data-mode="names">Названия</button>
-        <button type="button" class="tab" data-mode="calc">Счёт</button>
-        <button type="button" class="tab" data-mode="read">Чтение графиков</button>
-        <button type="button" class="tab" data-mode="review">Повторение <span class="tab__count" id="dueCount">0</span></button>
-        <button type="button" class="tab" data-mode="graph">Графики</button>
-      </nav>
-
-      <div class="progress" id="progress" aria-label="Прогресс изучения">
-        <div class="progress__bar"><span id="progressFill"></span></div>
-        <span class="progress__label" id="progressLabel">0 / 0</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <!-- ===== Режим: карточки ===== -->
-    <section class="view" id="viewCards">
-      <div class="controls">
-        <div class="chips" id="sectionChips" role="tablist" aria-label="Разделы"></div>
-        <div class="buttons">
-          <button type="button" id="shuffleBtn" class="btn">Перемешать</button>
-          <button type="button" id="resetBtn" class="btn btn--ghost">Сбросить прогресс</button>
+    <main class="wrap">
+      <!-- ===== Режим: карточки ===== -->
+      <section class="view" id="viewCards">
+        <div class="controls">
+          <div
+            class="chips"
+            id="sectionChips"
+            role="tablist"
+            aria-label="Разделы"
+          ></div>
+          <div class="buttons">
+            <button type="button" id="shuffleBtn" class="btn">
+              Перемешать
+            </button>
+            <button type="button" id="resetBtn" class="btn btn--ghost">
+              Сбросить прогресс
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>В этом разделе нет карточек.</p>
-    </section>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>В этом разделе нет карточек.</p>
+      </section>
 
-    <!-- ===== Режим: соответствие ===== -->
-    <section class="view" id="viewMatch" hidden>
-      <p class="quiz__meta" id="matchMeta">Собрано пар 0 · Ошибок 0</p>
-      <p class="match__hint" id="matchHint">Соедините название формулы слева с её записью справа.</p>
-      <div class="match__wrap">
-        <svg class="match__lines" id="matchLines" aria-hidden="true"></svg>
-        <div class="match__board" id="matchBoard">
-          <div class="match__col" id="matchNames"></div>
-          <div class="match__col" id="matchFormulas"></div>
+      <!-- ===== Режим: соответствие ===== -->
+      <section class="view" id="viewMatch" hidden>
+        <p class="quiz__meta" id="matchMeta">Собрано пар 0 · Ошибок 0</p>
+        <p class="match__hint" id="matchHint">
+          Соедините название формулы слева с её записью справа.
+        </p>
+        <div class="match__wrap">
+          <svg class="match__lines" id="matchLines" aria-hidden="true"></svg>
+          <div class="match__board" id="matchBoard">
+            <div class="match__col" id="matchNames"></div>
+            <div class="match__col" id="matchFormulas"></div>
+          </div>
         </div>
-      </div>
-      <div class="quiz__row">
-        <button type="button" id="matchNext" class="btn" disabled>Следующий раунд</button>
-        <button type="button" id="matchReset" class="btn btn--ghost">Сбросить прогресс</button>
-      </div>
-      <p class="feedback" id="matchFeedback"></p>
-    </section>
+        <div class="quiz__row">
+          <button type="button" id="matchNext" class="btn" disabled>
+            Следующий раунд
+          </button>
+          <button type="button" id="matchReset" class="btn btn--ghost">
+            Сбросить прогресс
+          </button>
+        </div>
+        <p class="feedback" id="matchFeedback"></p>
+      </section>
 
-    <!-- ===== Режим: формулы (название → формула) ===== -->
-    <section class="view quiz" id="viewFormulas" hidden>
-      <p class="quiz__meta" id="formulaMeta">Задача 0 · Верно 0 · Ошибок 0</p>
-      <div class="quiz__card">
-        <p class="quiz__prompt">Какая формула соответствует названию:</p>
-        <p class="quiz__caption" id="formulaSection"></p>
-        <p class="quiz__name" id="formulaName"></p>
-      </div>
-      <div class="options" id="formulaOptions"></div>
-      <div class="quiz__row">
-        <button type="button" id="formulaNext" class="btn btn--ghost">Дальше</button>
-        <button type="button" id="formulaReset" class="btn btn--ghost">Сбросить прогресс</button>
-      </div>
-      <p class="feedback" id="formulaFeedback"></p>
-    </section>
+      <!-- ===== Режим: формулы (название → формула) ===== -->
+      <section class="view quiz" id="viewFormulas" hidden>
+        <p class="quiz__meta" id="formulaMeta">Задача 0 · Верно 0 · Ошибок 0</p>
+        <div class="quiz__card">
+          <p class="quiz__prompt">Какая формула соответствует названию:</p>
+          <p class="quiz__caption" id="formulaSection"></p>
+          <p class="quiz__name" id="formulaName"></p>
+        </div>
+        <div class="options" id="formulaOptions"></div>
+        <div class="quiz__row">
+          <button type="button" id="formulaNext" class="btn btn--ghost">
+            Дальше
+          </button>
+          <button type="button" id="formulaReset" class="btn btn--ghost">
+            Сбросить прогресс
+          </button>
+        </div>
+        <p class="feedback" id="formulaFeedback"></p>
+      </section>
 
-    <!-- ===== Режим: названия (формула → название) ===== -->
-    <section class="view quiz" id="viewNames" hidden>
-      <p class="quiz__meta" id="namesMeta">Задача 0 · Верно 0 · Ошибок 0</p>
-      <div class="quiz__card">
-        <p class="quiz__prompt">Как называется эта формула?</p>
-        <p class="quiz__caption" id="namesSection"></p>
-        <div class="quiz__symbol" id="namesFormula"></div>
-      </div>
-      <div class="options" id="namesOptions"></div>
-      <div class="quiz__row">
-        <button type="button" id="namesNext" class="btn btn--ghost">Дальше</button>
-        <button type="button" id="namesReset" class="btn btn--ghost">Сбросить прогресс</button>
-      </div>
-      <p class="feedback" id="namesFeedback"></p>
-    </section>
+      <!-- ===== Режим: названия (формула → название) ===== -->
+      <section class="view quiz" id="viewNames" hidden>
+        <p class="quiz__meta" id="namesMeta">Задача 0 · Верно 0 · Ошибок 0</p>
+        <div class="quiz__card">
+          <p class="quiz__prompt">Как называется эта формула?</p>
+          <p class="quiz__caption" id="namesSection"></p>
+          <div class="quiz__symbol" id="namesFormula"></div>
+        </div>
+        <div class="options" id="namesOptions"></div>
+        <div class="quiz__row">
+          <button type="button" id="namesNext" class="btn btn--ghost">
+            Дальше
+          </button>
+          <button type="button" id="namesReset" class="btn btn--ghost">
+            Сбросить прогресс
+          </button>
+        </div>
+        <p class="feedback" id="namesFeedback"></p>
+      </section>
 
-    <!-- ===== Режим: устный счёт ===== -->
-    <section class="view quiz" id="viewCalc" hidden>
-      <div id="calcStart">
-        <div class="panel">
-          <h2 class="panel__title">Устный счёт</h2>
-          <p class="panel__text">Выберите классы, из которых будут примеры, и нажимайте плитку с правильным
-            ответом. 60 секунд. 5 класс — натуральные числа и обыкновенные дроби; 6 класс — десятичные
-            дроби, целые числа, пропорции и проценты; 7 класс — линейные уравнения и неравенства.</p>
-          <div class="chips" id="calcClasses" role="group" aria-label="Классы"></div>
-          <div class="score-card">
-            <div class="score-box">
-              <div class="score-box__label">Рекорд</div>
-              <div class="score-box__val" id="calcBest">0</div>
-              <div class="score-box__hint">верных за минуту</div>
+      <!-- ===== Режим: устный счёт ===== -->
+      <section class="view quiz" id="viewCalc" hidden>
+        <div id="calcStart">
+          <div class="panel">
+            <h2 class="panel__title">Устный счёт</h2>
+            <p class="panel__text">
+              Выберите классы, из которых будут примеры, и нажимайте плитку с
+              правильным ответом. 60 секунд. 5 класс — натуральные числа и
+              обыкновенные дроби; 6 класс — десятичные дроби, целые числа,
+              пропорции и проценты; 7 класс — линейные уравнения и неравенства.
+            </p>
+            <div
+              class="chips"
+              id="calcClasses"
+              role="group"
+              aria-label="Классы"
+            ></div>
+            <div class="score-card">
+              <div class="score-box">
+                <div class="score-box__label">Рекорд</div>
+                <div class="score-box__val" id="calcBest">0</div>
+                <div class="score-box__hint">верных за минуту</div>
+              </div>
             </div>
+            <button type="button" id="calcStartBtn" class="btn">
+              Начать (60 секунд)
+            </button>
           </div>
-          <button type="button" id="calcStartBtn" class="btn">Начать (60 секунд)</button>
         </div>
-      </div>
-      <div id="calcRun" hidden>
-        <div class="exam-bar">
-          <div class="timer" id="calcTimer">60</div>
-          <div class="exam-bar__info"><span id="calcMeta">Верно 0 · Ошибок 0</span></div>
-          <button type="button" id="calcStop" class="btn btn--warn">Стоп</button>
-        </div>
-        <div class="quiz__card"><div class="quiz__task" id="calcTask"></div></div>
-        <div class="options options--tiles" id="calcOptions"></div>
-        <p class="feedback" id="calcFeedback"></p>
-      </div>
-      <div id="calcResult" hidden></div>
-    </section>
-
-    <!-- ===== Режим: чтение графиков ===== -->
-    <section class="view quiz" id="viewRead" hidden>
-      <p class="quiz__meta" id="readMeta">Задача 0 · Верно 0 · Ошибок 0</p>
-      <div class="quiz__card">
-        <p class="quiz__prompt">График какой функции изображён на рисунке?</p>
-        <div class="graph-canvas-wrap"><canvas id="readCanvas" width="520" height="360"></canvas></div>
-      </div>
-      <div class="options" id="readOptions"></div>
-      <div class="quiz__row">
-        <button type="button" id="readHintBtn" class="btn btn--ghost">Подсказка</button>
-        <button type="button" id="readNext" class="btn btn--ghost">Дальше</button>
-        <button type="button" id="readReset" class="btn btn--ghost">Сбросить прогресс</button>
-      </div>
-      <p class="hint-line" id="readHint" hidden></p>
-      <p class="feedback" id="readFeedback"></p>
-    </section>
-
-    <!-- ===== Режим: повторение (SRS) ===== -->
-    <section class="view review" id="viewReview" hidden>
-      <p class="quiz__meta" id="reviewMeta"></p>
-      <div class="review__slot" id="reviewSlot"></div>
-      <div class="review__grades" id="reviewGrades" hidden>
-        <button type="button" class="btn btn--hard" data-grade="hard">Трудно</button>
-        <button type="button" class="btn btn--good" data-grade="good">Нормально</button>
-        <button type="button" class="btn btn--easy" data-grade="easy">Легко</button>
-      </div>
-      <div class="review__done" id="reviewDone" hidden>
-        <p>На сегодня повторений нет.</p>
-      </div>
-      <div class="review__footer">
-        <button type="button" id="reviewReset" class="btn btn--ghost">Сбросить расписание повторений</button>
-      </div>
-    </section>
-
-    <!-- ===== Режим: графики ===== -->
-    <section class="view" id="viewGraph" hidden>
-      <div class="panel">
-        <h2 class="panel__title">Интерактивные графики функций</h2>
-        <p class="panel__text">Выберите вид функции, задайте коэффициенты и выполните преобразования
-          f(x − a) и f(x) + b: ползунок a сдвигает график по горизонтали, ползунок b — по вертикали.
-          График можно перетаскивать курсором по координатной плоскости, масштаб менять колесом мыши
-          или ползунком, при наведении курсора показываются координаты точки, а ниже выводятся свойства
-          функции: область определения и значений, чётность, нули, экстремум, асимптоты, период и монотонность.</p>
-      </div>
-      <div class="graph-layout">
-        <div class="graph-controls">
-          <label class="field">
-            <span class="field__label">Вид функции</span>
-            <select id="graphKind"></select>
-          </label>
-          <div id="graphCoefs"></div>
-          <label class="field">
-            <span class="field__label">Масштаб: <b id="graphZoomVal">×1</b></span>
-            <input type="range" id="graphZoom" min="0.2" max="6" step="0.1" value="1">
-          </label>
-          <label class="field">
-            <span class="field__label">Ось x для тригонометрии</span>
-            <select id="graphUnit">
-              <option value="rad">радианы (π)</option>
-              <option value="deg">градусы (°)</option>
-            </select>
-          </label>
-          <div class="checks">
-            <label class="check"><input type="checkbox" id="graphAbsY"> преобразование |f(x)|</label>
-            <label class="check"><input type="checkbox" id="graphAbsX"> преобразование f(|x|)</label>
+        <div id="calcRun" hidden>
+          <div class="exam-bar">
+            <div class="timer" id="calcTimer">60</div>
+            <div class="exam-bar__info">
+              <span id="calcMeta">Верно 0 · Ошибок 0</span>
+            </div>
+            <button type="button" id="calcStop" class="btn btn--warn">
+              Стоп
+            </button>
           </div>
-          <button type="button" id="graphReset" class="btn btn--ghost">Сбросить коэффициенты и вид</button>
-          <p class="graph-formula" id="graphFormula"></p>
+          <div class="quiz__card">
+            <div class="quiz__task" id="calcTask"></div>
+          </div>
+          <div class="options options--tiles" id="calcOptions"></div>
+          <p class="feedback" id="calcFeedback"></p>
         </div>
-        <div class="graph-canvas-wrap">
-          <canvas id="graphCanvas" width="640" height="480"></canvas>
-          <p class="graph-readout" id="graphReadout">Наведите курсор на график, чтобы увидеть координаты точки.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 class="panel__title">Свойства функции</h3>
-        <ul class="props-list" id="graphProps"></ul>
-      </div>
-    </section>
-  </main>
+        <div id="calcResult" hidden></div>
+      </section>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
-          integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
-          crossorigin="anonymous"></script>
-  <script defer src="assets/js/data/cards.js?v=3"></script>
-  <script defer src="assets/js/app.js?v=3"></script>
-</body>
+      <!-- ===== Режим: чтение графиков ===== -->
+      <section class="view quiz" id="viewRead" hidden>
+        <p class="quiz__meta" id="readMeta">Задача 0 · Верно 0 · Ошибок 0</p>
+        <div class="quiz__card">
+          <p class="quiz__prompt">График какой функции изображён на рисунке?</p>
+          <div class="graph-canvas-wrap">
+            <canvas id="readCanvas" width="520" height="360"></canvas>
+          </div>
+        </div>
+        <div class="options" id="readOptions"></div>
+        <div class="quiz__row">
+          <button type="button" id="readHintBtn" class="btn btn--ghost">
+            Подсказка
+          </button>
+          <button type="button" id="readNext" class="btn btn--ghost">
+            Дальше
+          </button>
+          <button type="button" id="readReset" class="btn btn--ghost">
+            Сбросить прогресс
+          </button>
+        </div>
+        <p class="hint-line" id="readHint" hidden></p>
+        <p class="feedback" id="readFeedback"></p>
+      </section>
+
+      <!-- ===== Режим: повторение (SRS) ===== -->
+      <section class="view review" id="viewReview" hidden>
+        <p class="quiz__meta" id="reviewMeta"></p>
+        <div class="review__slot" id="reviewSlot"></div>
+        <div class="review__grades" id="reviewGrades" hidden>
+          <button type="button" class="btn btn--hard" data-grade="hard">
+            Трудно
+          </button>
+          <button type="button" class="btn btn--good" data-grade="good">
+            Нормально
+          </button>
+          <button type="button" class="btn btn--easy" data-grade="easy">
+            Легко
+          </button>
+        </div>
+        <div class="review__done" id="reviewDone" hidden>
+          <p>На сегодня повторений нет.</p>
+        </div>
+        <div class="review__footer">
+          <button type="button" id="reviewReset" class="btn btn--ghost">
+            Сбросить расписание повторений
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== Режим: графики ===== -->
+      <section class="view" id="viewGraph" hidden>
+        <div class="panel">
+          <h2 class="panel__title">Интерактивные графики функций</h2>
+          <p class="panel__text">
+            Выберите вид функции, задайте коэффициенты и выполните
+            преобразования f(x − a) и f(x) + b: ползунок a сдвигает график по
+            горизонтали, ползунок b — по вертикали. График можно перетаскивать
+            курсором по координатной плоскости, масштаб менять колесом мыши или
+            ползунком, при наведении курсора показываются координаты точки, а
+            ниже выводятся свойства функции: область определения и значений,
+            чётность, нули, экстремум, асимптоты, период и монотонность.
+          </p>
+        </div>
+        <div class="graph-layout">
+          <div class="graph-controls">
+            <label class="field">
+              <span class="field__label">Вид функции</span>
+              <select id="graphKind"></select>
+            </label>
+            <div id="graphCoefs"></div>
+            <label class="field">
+              <span class="field__label"
+                >Масштаб: <b id="graphZoomVal">×1</b></span
+              >
+              <input
+                type="range"
+                id="graphZoom"
+                min="0.2"
+                max="6"
+                step="0.1"
+                value="1"
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Ось x для тригонометрии</span>
+              <select id="graphUnit">
+                <option value="rad">радианы (π)</option>
+                <option value="deg">градусы (°)</option>
+              </select>
+            </label>
+            <div class="checks">
+              <label class="check"
+                ><input type="checkbox" id="graphAbsY" /> преобразование
+                |f(x)|</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="graphAbsX" /> преобразование
+                f(|x|)</label
+              >
+            </div>
+            <button type="button" id="graphReset" class="btn btn--ghost">
+              Сбросить коэффициенты и вид
+            </button>
+            <p class="graph-formula" id="graphFormula"></p>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas id="graphCanvas" width="640" height="480"></canvas>
+            <p class="graph-readout" id="graphReadout">
+              Наведите курсор на график, чтобы увидеть координаты точки.
+            </p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel__title">Свойства функции</h3>
+          <ul class="props-list" id="graphProps"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="assets/js/data/cards.js?v=3"></script>
+    <script defer src="assets/js/app.js?v=3"></script>
+  </body>
 </html>
