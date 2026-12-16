@@ -16,7 +16,7 @@
       integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=3" />
+    <link rel="stylesheet" href="assets/css/style.css?v=4" />
   </head>
   <body>
     <header class="site-header">
@@ -25,11 +25,14 @@
           <div class="header__head">
             <h1>Тренажёр по математике</h1>
             <p class="subtitle">
-              Карточки формул, соответствие и повторение по математике —
-              подготовка к ЦЭ/ЦТ
+              Карточки формул, соответствие и повторение по математике
             </p>
           </div>
           <div class="socials">
+            <select class="course-select" id="courseSelect" aria-label="Курс">
+              <option value="full">Весь курс</option>
+              <option value="before_9">До 9 класса</option>
+            </select>
             <a
               class="social-icon"
               href="https://www.instagram.com/ev_geniuzz?bqrl=ZHJzaDBjb2tkcTBl"
@@ -379,7 +382,8 @@
       integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
       crossorigin="anonymous"
     ></script>
-    <script defer src="assets/js/data/cards.js?v=3"></script>
-    <script defer src="assets/js/app.js?v=3"></script>
+    <script defer src="assets/js/data/cards.js?v=4"></script>
+    <script defer src="assets/js/data/cards-before9.js?v=1"></script>
+    <script defer src="assets/js/app.js?v=4"></script>
   </body>
 </html>
