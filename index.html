@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131314" />
     <title>Тренажёр карточек и формул ЦЭ/ЦТ</title>
     <meta
       name="description"
@@ -16,21 +17,27 @@
       integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=4" />
+    <link rel="stylesheet" href="assets/css/style.css?v=7" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
         <div class="header__top">
           <div class="header__head">
+            <div
+              class="garland"
+              id="garland"
+              role="button"
+              tabindex="0"
+              aria-pressed="true"
+              aria-label="Новогодняя гирлянда: включить или выключить"
+            ></div>
             <h1>Тренажёр по математике</h1>
-            <p class="subtitle">
-              Карточки формул, соответствие и повторение по математике
-            </p>
           </div>
           <div class="socials">
             <select class="course-select" id="courseSelect" aria-label="Курс">
               <option value="full">Весь курс</option>
+              <option value="before_10">До 10 класса</option>
               <option value="before_9">До 9 класса</option>
             </select>
             <a
@@ -384,6 +391,7 @@
     ></script>
     <script defer src="assets/js/data/cards.js?v=4"></script>
     <script defer src="assets/js/data/cards-before9.js?v=1"></script>
-    <script defer src="assets/js/app.js?v=4"></script>
+    <script defer src="assets/js/data/cards-before10.js?v=1"></script>
+    <script defer src="assets/js/app.js?v=5"></script>
   </body>
 </html>

@@ -3,12 +3,13 @@
 
   var COURSE = "full";
   try {
-    if (localStorage.getItem("math-trainer-course") === "before_9")
-      COURSE = "before_9";
+    var cs = localStorage.getItem("math-trainer-course");
+    if (cs === "before_9" || cs === "before_10") COURSE = cs;
   } catch (e) {
     /* недоступно */
   }
-  var SFX = COURSE === "before_9" ? "-b9" : "";
+  var SFX =
+    COURSE === "before_9" ? "-b9" : COURSE === "before_10" ? "-b10" : "";
 
   var LS = {
     known: "math-trainer-known-v1" + SFX,
@@ -34,10 +35,13 @@
   window.SECTIONS.forEach(function (s) {
     SECTION_TITLE[s.id] = s.title;
   });
+  var COURSE_CARDS = {
+    before_9: ["before_9", "before_9_only"],
+    before_10: ["before_9", "before_9_only", "before_10", "before_10_only"],
+  };
   window.CARDS = window.CARDS.filter(function (c) {
-    return COURSE === "before_9"
-      ? c.c === "before_9" || c.c === "before_9_only"
-      : c.c !== "before_9_only";
+    if (COURSE === "full") return !/_only$/.test(c.c || "");
+    return COURSE_CARDS[COURSE].indexOf(c.c) !== -1;
   });
 
   function cardId(card) {
@@ -1009,10 +1013,23 @@
       },
     },
   ];
-  var B9_GRAPHS = ["line", "quad", "hyper", "sqrt", "abs"];
-  if (COURSE === "before_9") {
+  var COURSE_GRAPHS = {
+    before_9: ["line", "quad", "hyper", "sqrt", "abs"],
+    before_10: [
+      "line",
+      "quad",
+      "cubic",
+      "hyper",
+      "sqrt",
+      "abs",
+      "sine",
+      "cosine",
+      "tangent",
+    ],
+  };
+  if (COURSE !== "full") {
     GRAPH_KINDS = GRAPH_KINDS.filter(function (g) {
-      return B9_GRAPHS.indexOf(g.id) !== -1;
+      return COURSE_GRAPHS[COURSE].indexOf(g.id) !== -1;
     });
   }
   function fmtNum(v) {
@@ -1993,7 +2010,7 @@
     "cosine",
     "cubic",
   ].filter(function (id) {
-    return COURSE !== "before_9" || B9_GRAPHS.indexOf(id) !== -1;
+    return COURSE === "full" || COURSE_GRAPHS[COURSE].indexOf(id) !== -1;
   });
   var read = { answered: false, current: null };
 
@@ -2733,7 +2750,56 @@
     else if (mode === "graph") window.requestAnimationFrame(drawGraph);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
+  /* ============ Новогодняя гирлянда ============ */
+  function buildGarland() {
+    var box = byId("garland");
+    if (!box) return;
+    var n = Math.max(6, Math.floor(box.clientWidth / 26));
+    if (box.children.length === n) return;
+    box.innerHTML = "";
+    for (var i = 0; i < n; i++) {
+      var bulb = document.createElement("i");
+      bulb.className = "bulb";
+      box.appendChild(bulb);
+    }
+  }
+  function setupGarland() {
+    var head = document.querySelector(".header__head");
+    var box = byId("garland");
+    if (!head || !box) return;
+    function apply(on, persist) {
+      head.classList.toggle("is-garland-off", !on);
+      box.setAttribute("aria-pressed", String(on));
+      if (persist) {
+        try {
+          localStorage.setItem("math-trainer-garland", on ? "on" : "off");
+        } catch (e) {
+          /* недоступно */
+        }
+      }
+    }
+    function toggle() {
+      apply(head.classList.contains("is-garland-off"), true);
+    }
+    var on = true;
+    try {
+      on = localStorage.getItem("math-trainer-garland") !== "off";
+    } catch (e) {
+      /* недоступно */
+    }
+    apply(on, false);
+    buildGarland();
+    head.addEventListener("click", toggle);
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    if (typeof ResizeObserver !== "undefined")
+      new ResizeObserver(buildGarland).observe(box);
+    else window.addEventListener("resize", buildGarland);
+  }
   /* ============ Инициализация ============ */
   function init() {
     var courseSel = byId("courseSelect");
@@ -2748,6 +2814,7 @@
         window.location.reload();
       });
     }
+    setupGarland();
     buildChips();
     buildGraphControls();
     buildCalcClasses();
